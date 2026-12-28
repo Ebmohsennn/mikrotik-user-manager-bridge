@@ -5,7 +5,6 @@ module.exports = {
   extends: [
     'eslint:recommended',
     'plugin:react/recommended',
-    'plugin:react-hooks/recommended',
     'plugin:@typescript-eslint/recommended',
     'eslint-config-prettier'
   ],
@@ -21,6 +20,12 @@ module.exports = {
   },
   ignorePatterns: ['dist', 'build', 'vite.config.*'],
   rules: {
-    'react/react-in-jsx-scope': 'off'
+    'react/react-in-jsx-scope': 'off',
+    // Props are typed with TypeScript.
+    'react/prop-types': 'off',
+    // Named one by one: the plugin's "recommended" set also holds the React
+    // Compiler rules since version 7, and this app does not use the compiler.
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'warn'
   }
 };
