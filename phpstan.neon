@@ -1,5 +1,7 @@
 parameters:
     level: 5
+    # A type that only a PHPDoc promises is not certain: keep the runtime checks.
+    treatPhpDocTypesAsCertain: false
     paths:
         - mikrotik-user-manager-bridge.php
         - uninstall.php
@@ -11,7 +13,7 @@ parameters:
     reportUnmatchedIgnoredErrors: false
     excludePaths:
         analyse:
-            - admin/node_modules
+            - admin/node_modules (?)
             - vendor
     bootstrapFiles:
         - tests/phpstan/bootstrap.php
