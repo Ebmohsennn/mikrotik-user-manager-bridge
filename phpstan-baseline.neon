@@ -1,46 +1,169 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Parameter \\#1 \\$text of function esc_attr expects string, int\\<1, max\\> given\\.$#"
+			message: '#^Strict comparison using \!\=\= between null and mixed will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
 			count: 1
-			path: admin/class-profile-admin.php
-
-		-
-			message: "#^Parameter \\#1 \\$text of function esc_attr expects string, int given\\.$#"
-			count: 3
 			path: admin/class-server-admin.php
 
 		-
-			message: "#^Offset 1 on array\\{string, ''\\|numeric\\-string, numeric\\-string, non\\-falsy\\-string&numeric\\-string, non\\-falsy\\-string&numeric\\-string\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type array\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: includes/class-bootstrap-sync.php
+
+		-
+			message: '#^Instanceof between WP_User and WP_User will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: includes/class-dashboard-widgets.php
+
+		-
+			message: '#^Call to function assert\(\) with true will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-mikrotik-api.php
+
+		-
+			message: '#^Instanceof between MUMB\\Clients\\RouterClientInterface and MUMB\\Clients\\RouterClientInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: includes/class-mikrotik-api.php
+
+		-
+			message: '#^Offset 1 on array\{non\-falsy\-string, ''''\|numeric\-string, numeric\-string, non\-falsy\-string&numeric\-string, non\-falsy\-string&numeric\-string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
 			count: 1
 			path: includes/class-mikrotik-health.php
 
 		-
-			message: "#^Right side of && is always true\\.$#"
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 1
-			path: includes/class-mikrotik-health.php
+			path: includes/class-mwp-rest.php
 
 		-
-			message: "#^Variable \\$seen in empty\\(\\) always exists and is not falsy\\.$#"
+			message: '#^Parameter \#1 \$array \(list\<array\{id\: mixed, login\: mixed, name\: mixed, email\: mixed, groups\: array, users\: mixed, created\: mixed\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
 			count: 1
-			path: includes/class-mikrotik-health.php
+			path: includes/class-mwp-rest.php
 
 		-
-			message: "#^Comparison operation \"\\>\" between 60 and 0 is always true\\.$#"
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-queue.php
+
+		-
+			message: '#^Property MUMB_Settings\:\:\$api_timeout \(int\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: includes/class-queue.php
+
+		-
+			message: '#^Property MUMB_Settings\:\:\$um_rest \(bool\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: includes/class-queue.php
+
+		-
+			message: '#^Comparison operation "\>" between 60 and 0 is always true\.$#'
+			identifier: greater.alwaysTrue
 			count: 1
 			path: includes/class-rest.php
 
 		-
-			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type array\<mixed\>\.$#'
+			identifier: varTag.nativeType
 			count: 1
 			path: includes/class-rest.php
 
 		-
-			message: "#^Strict comparison using \\=\\=\\= between null and mixed will always evaluate to false\\.$#"
+			message: '#^Strict comparison using \=\=\= between null and mixed will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
 			count: 12
 			path: includes/class-server-registry.php
 
 		-
-			message: "#^Offset 'username' on array\\{id\\: mixed, username\\: mixed, password\\: '\\*\\*\\*', profile\\: mixed, service\\: mixed, local_address\\: mixed, remote_address\\: mixed, caller_id\\: mixed, \\.\\.\\.\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 7
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''MUMB_Logger'' and ''log'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type array\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type int\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between '''' and non\-falsy\-string will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 2
+			path: includes/class-sync-service.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-woocommerce-integration.php
+
+		-
+			message: '#^Offset 1 on array\{0\: literal\-string&non\-falsy\-string, 1\: ''u\.group_name \= %%s''\|''up\.username LIKE %%s'', 2\?\: ''u\.group_name \= %%s''\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: includes/rest/class-rest-affiliates.php
+
+		-
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type \(int\|string\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: includes/rest/class-rest-settings.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{id\: mixed, username\: mixed, password\: ''\*\*\*'', profile\: mixed, service\: mixed, local_address\: mixed, remote_address\: mixed, caller_id\: mixed, \.\.\.\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
 			count: 2
 			path: includes/rest/class-rest-users.php
+
+		-
+			message: '#^Offset ''username'' on array\{id\: mixed, username\: mixed, password\: ''\*\*\*'', profile\: mixed, service\: mixed, local_address\: mixed, remote_address\: mixed, caller_id\: mixed, \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: includes/rest/class-rest-users.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 4
+			path: includes/services/class-capability-service.php
+
+		-
+			message: '#^PHPDoc tag @var with type mixed is not subtype of native type int\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: includes/services/class-settings-service.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: public/shortcode.php
